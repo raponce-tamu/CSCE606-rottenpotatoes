@@ -1,16 +1,32 @@
-<p style="color: green"><%= notice %></p>
-
-<% content_for :title, "Movies" %>
 
 <h1>Movies</h1>
 
-<div id="movies">
-  <% @movies.each do |movie| %>
-    <%= render movie %>
-    <p>
-      <%= link_to "Show this movie", movie %>
-    </p>
-  <% end %>
+<div class="actions">
+  <%= link_to "New movie", new_movie_path, class: "btn" %>
 </div>
 
-<%= link_to "New movie", new_movie_path %>
+<table>
+  <thead>
+  <tr>
+    <th class="<%= sort_classes('title') %>"><%= sort_link "title", "Title" %></th>
+    <th class="<%= sort_classes('rating') %>"><%= sort_link "rating", "Rating" %></th>
+    <th class="<%= sort_classes('release_date') %>"><%= sort_link "release_date", "Release Date" %></th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% @movies.each do |movie| %>
+    <tr>
+      <td class="<%= sort_classes('title') %>"><%= movie.title %></td>
+      <td class="<%= sort_classes('rating') %>"><%= movie.rating %></td>
+      <td class="<%= sort_classes('release_date') %>"><%= movie.release_date %></td>
+      <td>
+        <%= link_to "Show", movie %> |
+        <%= link_to "Edit", edit_movie_path(movie) %> |
+        <%= button_to "Delete", movie, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } }, class: "linklike" %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>

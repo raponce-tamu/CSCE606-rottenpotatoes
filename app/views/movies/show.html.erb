@@ -1,10 +1,26 @@
-<p style="color: green"><%= notice %></p>
+<!--<p style="color: green"><%#= notice %></p>-->
 
-<%= render @movie %>
+<%#= render @movie %>
 
-<div>
-  <%= link_to "Edit this movie", edit_movie_path(@movie) %> |
-  <%= link_to "Back to movies", movies_path %>
+<!--<div>-->
+<!--  <%#= link_to "Edit this movie", edit_movie_path(@movie) %> |-->
+  <%#= link_to "Back to movies", movies_path %>
 
-  <%= button_to "Destroy this movie", @movie, method: :delete %>
+  <%#= button_to "Destroy this movie", @movie, method: :delete %>
+<!--</div>-->
+
+
+<h1>Movie Details</h1>
+
+<div class="card">
+  <p><strong>Title:</strong> <%= @movie.title %></p>
+  <p><strong>Rating:</strong> <%= @movie.rating %></p>
+  <p><strong>Description:</strong> <%= @movie.description %></p>
+  <p><strong>Release date:</strong> <%= @movie.release_date %></p>
 </div>
+
+<p>
+  <%= link_to "Edit", edit_movie_path(@movie), class: "btn" %>
+  <%= link_to "Back to Movies", movies_path, class: "btn" %>
+</p>
+

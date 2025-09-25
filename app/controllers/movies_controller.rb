@@ -3,8 +3,23 @@ class MoviesController < ApplicationController
 
   # GET /movies or /movies.json
   def index
-    @movies = Movie.all
+    # read desired sort from params or fall back to session (so it “sticks”)
+    @sort = params[:sort] || session[:movies_sort] || "title"
+    @dir  = params[:dir]  || session[:movies_dir]  || "asc"
+
+    # whitelist & normalize
+    allowed_cols = %w[title rating release_date]
+    @sort = "title" unless allowed_cols.include?(@sort)
+    @dir  = %w[asc desc].include?(@dir) ? @dir : "asc"
+
+    # remember choice
+    session[:movies_sort] = @sort
+    session[:movies_dir]  = @dir
+
+    # apply sort
+    @movies = Movie.order(@sort => @dir.to_sym)
   end
+
 
   # GET /movies/1 or /movies/1.json
   def show
