@@ -1,24 +1,15 @@
-# README
+# RottenPotatoes
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Basic Application built using ruby on rails. Where users can add, view, edit, and delete movies. Can also sort via the columns in ascending and descending order
 
-Things you may want to cover:
+## Features
 
-* Ruby version
+- List movies in ascending or descending order
 
-* System dependencies
+- Show, create, edit, and delete movies
 
-* Configuration
+- Simple Styles added 
 
-* Database creation
+## Live Deployment
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+-> [View app on Heroku](https://secret-springs-33047-ba4127bf974b.herokuapp.com/movies)
